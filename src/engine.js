@@ -73,18 +73,19 @@ if(++ans===qs.length){const s=$("#sc-"+id);s.innerHTML=`Puntuación: ${ok}/${qs.
 // bloqueado hasta acertar el código. El código NO está en este JS: lo valida la API (/api/juego) y la API guarda quién lo ha superado.
 // En modo revisión el test no se bloquea y el código se puede probar (/api/juego/revision, con el token de revisión).
 const gOk=(g,k)=>!g||REV||!!st.done[k]||!!(st.juegos&&st.juegos[k]);
+const gLab=k=>/-final$/.test(k)?"test final de la lección":"test de autoevaluación";
 function gameHTML(g,k){if(!g)return"";const ok=gOk(g,k)&&!REV,id="g"+k;
 return`<div class="card game" id="gm-${k}"><h3>🎮 ${g.t}</h3><p style="color:var(--mut);margin-top:0">Juega y al final apunta el código que aparece en pantalla.</p>
 <div class="gframe"><iframe src="${g.src}" title="${g.t}" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div>
 <form class="gcode" id="gf-${k}" autocomplete="off" ${ok?"hidden":""}><label for="gi-${k}"><b>🔑 Código del juego</b></label><input id="gi-${k}" type="text" maxlength="40" autocapitalize="characters" spellcheck="false" placeholder="Escribe aquí el código" required><button class="btn" type="submit">Comprobar código</button></form>
-<p class="gmsg" id="gs-${k}" role="status" aria-live="polite">${ok?"✅ Código correcto: el test de autoevaluación está desbloqueado.":""}</p>
+<p class="gmsg" id="gs-${k}" role="status" aria-live="polite">${ok?"✅ Código correcto: el ${gLab(k)} está desbloqueado.":""}</p>
 ${REV?'<p class="gmsg" style="color:var(--mut)">👁️ Modo revisión: el test no se bloquea; aquí puedes probar el código del juego.</p>':""}
-<p class="gmsg gl" id="gl-${k}" ${gOk(g,k)?"hidden":""}>🔒 El test de autoevaluación (y las lecciones siguientes) se desbloquean al introducir el código del juego.</p></div>`}
+<p class="gmsg gl" id="gl-${k}" ${gOk(g,k)?"hidden":""}>🔒 El ${gLab(k)} (y las lecciones siguientes) se desbloquean al introducir el código del juego.</p></div>`}
 function bindGame(g,k){if(!g)return;const f=$("#gf-"+k),s=$("#gs-"+k),inp=$("#gi-"+k);if(!f)return;
 f.onsubmit=async ev=>{ev.preventDefault();const code=inp.value.trim();if(!code)return;const b=f.querySelector("button");b.disabled=true;s.style.color="var(--mut)";s.textContent="Comprobando…";
 try{const r=REV?await api("/api/juego/revision",{method:"POST",headers:{"X-Revision":REVTOK||""},body:JSON.stringify({key:k,code})}):await api("/api/juego",{method:"POST",body:JSON.stringify({key:k,code})});
 if(r.status===401&&!REV){expired();return}
-if(r.ok&&r.j.ok){s.style.color="var(--ok)";s.textContent="✅ Código correcto: test de autoevaluación desbloqueado.";f.hidden=true;
+if(r.ok&&r.j.ok){s.style.color="var(--ok)";s.textContent="✅ Código correcto: "+gLab(k)+" desbloqueado.";f.hidden=true;
 if(!REV){st.juegos=Object.assign({},st.juegos,r.j.progress&&r.j.progress.juegos,{[k]:1});LS.set(KEY+":"+U.dni,st)}
 const q=$("#qc-"+k),l=$("#gl-"+k);if(q)q.hidden=false;if(l)l.hidden=true;if(q)q.scrollIntoView({behavior:"smooth",block:"start"})}
 else{s.style.color="var(--ko)";s.textContent="✘ "+(r.j&&r.j.error||"No se pudo comprobar el código.");inp.select()}}
@@ -100,11 +101,12 @@ bindGame(l.game,k);bindQuiz(l.q,"q"+k,need,ok=>{att(k);st.scores[k]=Math.max(ok,
 $("#prev").onclick=()=>go(i?{m,p:i-1}:{p:"home"});$("#next").onclick=()=>go({m,p:i<LL.length-1?i+1:"final"});bindMedia();}
 function shuffle(a){for(let k=a.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[a[k],a[r]]=[a[r],a[k]]}return a}
 function finalTest(m){const pool=shuffle(MODS[m].L.flatMap(l=>l.q.concat(l.x||[])));
-const n=Math.min(FINALN,pool.length),need=Math.ceil(n*.7),k=m+"-final";
+const n=Math.min(FINALN,pool.length),need=Math.ceil(n*.7),k=m+"-final",g=MODS[m].game;
 const qs=pool.slice(0,n).map(q=>{const o=shuffle(q[1].map((t,j)=>({t,c:j===q[2]})));return[q[0],o.map(x=>x.t),o.findIndex(x=>x.c)]});
-main.innerHTML=`<div><div class="hero"><span class="tag" style="background:#ffffff22;color:#fff;border-color:#ffffff55">Evaluación</span><h2>🏁 Test final · Lección ${m}: ${MODS[m].t}</h2><p>${n} preguntas al azar de un banco de ${pool.length}. Necesitas ${need} aciertos (70 %). ${st.scores[k]!=null?"Mejor nota: "+st.scores[k]+"/"+n:""}</p></div><div class="card">${quizHTML(qs,"f"+m)}</div>
+main.innerHTML=`<div><div class="hero"><span class="tag" style="background:#ffffff22;color:#fff;border-color:#ffffff55">Evaluación</span><h2>🏁 Test final · Lección ${m}: ${MODS[m].t}</h2><p>${n} preguntas al azar de un banco de ${pool.length}. Necesitas ${need} aciertos (70 %). ${st.scores[k]!=null?"Mejor nota: "+st.scores[k]+"/"+n:""}</p></div>
+${gameHTML(g,k)}<div class="card" id="qc-${k}" ${gOk(g,k)?"":"hidden"}>${quizHTML(qs,"f"+m)}</div>
 <div class="pn"><button id="prev">◀ Última lección</button><button class="btn" id="next">${m<MODS.length-1?"Lección "+(m+1):"Examen final"} ▶</button></div></div>`;
-bindQuiz(qs,"f"+m,need,ok=>{att(k);st.scores[k]=Math.max(ok,st.scores[k]||0);if(ok>=need)st.done[k]=1;save();renderNav({m,p:"final"});progress()});
+bindGame(g,k);bindQuiz(qs,"f"+m,need,ok=>{att(k);st.scores[k]=Math.max(ok,st.scores[k]||0);if(ok>=need)st.done[k]=1;save();renderNav({m,p:"final"});progress()});
 $("#prev").onclick=()=>go({m,p:MODS[m].L.length-1});$("#next").onclick=()=>go(m<MODS.length-1?{m:m+1,p:0}:{p:"exam"});}
 
 let REVSIG=false;

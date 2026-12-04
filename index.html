@@ -181,7 +181,7 @@ q:[["¿Qué dos factores se combinan para valorar un riesgo?",["La probabilidad 
 ["Según la evaluación, el puesto usa PVD:",["Más de 4 horas diarias","Menos de 1 hora a la semana","Nunca","Solo en teletrabajo"],0],
 ["¿Cuál de estos NO es un lugar de trabajo del puesto según la evaluación?",["Obras de construcción","Oficina","Visitas a instalaciones ajenas","Espacio de teletrabajo"],0]]}
 ]};
-const M2={t:"Ergonomía y trabajo con pantallas de visualización (PVD)",fmin:5,s:"La postura en el trabajo con pantallas. Qué es un «trabajador usuario» de PVD, cómo ajustar silla, mesa, pantalla, teclado y ratón, el portátil, y cómo prevenir los movimientos repetitivos con pausas.",L:[
+const M2={t:"Ergonomía y trabajo con pantallas de visualización (PVD)",fmin:5,s:"La postura en el trabajo con pantallas. Qué es un «trabajador usuario» de PVD, cómo ajustar silla, mesa, pantalla, teclado y ratón, el portátil, y cómo prevenir los movimientos repetitivos con pausas.",game:{src:"genially/leccion1/genially.html",t:"Juego: ¿Bien o mal?"},L:[
 {t:"Trabajador usuario de PVD y riesgo de postura",ico:"🖥️",min:8,src:ER,
 obj:["Saber qué es un puesto con PVD y quién es «trabajador usuario».","Conocer por qué la postura es un riesgo importante en el trabajo con PVD.","Identificar los daños que se quieren evitar."],
 b:[["1. Qué es un puesto con PVD",FIGI("assets/l11-entorno.webp","Elementos del puesto con pantalla: pantalla, teclado, accesorios, silla, mesa y entorno laboral","El puesto con PVD: pantalla, teclado, accesorios, silla, mesa y entorno laboral.",1024,576)+`<p>Según el RD 488/1997 el puesto con pantalla incluye: la <b>pantalla</b>, el <b>teclado o programa</b>, los <b>accesorios opcionales</b> (módem, escáner, impresora), la <b>silla</b>, la <b>mesa</b> y el <b>entorno laboral</b>. Es decir, no solo el ordenador: todo lo que rodea a la persona.</p>`],
@@ -459,7 +459,7 @@ q:[["El teléfono de emergencias es:",["112","010","091 únicamente","No existe"
 
 const MODS=[M1,M2,M3,M4,M5,M6,M7,M8,M9,M10,M11,M12];
 
-window.__COURSE_BUILD__="20261204072909";
+window.__COURSE_BUILD__="20261204105031";
 const EMPRESAS=["FINQUES FELIU, S.L.", "HOUSFY REAL ESTATE, S.L.", "HRE PROPERTY MGMT IBERIA, S.L.", "HRE GESTIO DE FINQUES, S.L.", "HIBO TECH SERVICES, S.L.", "UNIÓ CATALANA D'ADMINISTRADORS, S.L.", "FINQUES MARTINEZ, S.L.", "DESPATX OLIVARES, S.L.", "HOUSFY SERVICES, S.L.", "HRE PM GIRONA, S.L.", "SERRA EXPERIÈNCIA IMMOBILIÀRIA, S.L.U."];
 (function(){try{const B=window.__COURSE_BUILD__,k="prl_ofi_build";const o=localStorage.getItem(k);localStorage.setItem(k,B);if(o&&o!==B&&!sessionStorage.getItem("rl_"+B)){sessionStorage.setItem("rl_"+B,"1");location.reload()}}catch(e){}})();
 setInterval(()=>{fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/__COURSE_BUILD__="([^"]+)"/);if(m&&m[1]!==window.__COURSE_BUILD__&&!sessionStorage.getItem("rl_"+m[1])){try{tick(2)}catch(e){}sessionStorage.setItem("rl_"+m[1],"1");localStorage.setItem("prl_ofi_build",m[1]);setTimeout(()=>location.reload(),400)}}).catch(()=>{})},600000);
@@ -535,18 +535,19 @@ if(++ans===qs.length){const s=$("#sc-"+id);s.innerHTML=`Puntuación: ${ok}/${qs.
 // bloqueado hasta acertar el código. El código NO está en este JS: lo valida la API (/api/juego) y la API guarda quién lo ha superado.
 // En modo revisión el test no se bloquea y el código se puede probar (/api/juego/revision, con el token de revisión).
 const gOk=(g,k)=>!g||REV||!!st.done[k]||!!(st.juegos&&st.juegos[k]);
+const gLab=k=>/-final$/.test(k)?"test final de la lección":"test de autoevaluación";
 function gameHTML(g,k){if(!g)return"";const ok=gOk(g,k)&&!REV,id="g"+k;
 return`<div class="card game" id="gm-${k}"><h3>🎮 ${g.t}</h3><p style="color:var(--mut);margin-top:0">Juega y al final apunta el código que aparece en pantalla.</p>
 <div class="gframe"><iframe src="${g.src}" title="${g.t}" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div>
 <form class="gcode" id="gf-${k}" autocomplete="off" ${ok?"hidden":""}><label for="gi-${k}"><b>🔑 Código del juego</b></label><input id="gi-${k}" type="text" maxlength="40" autocapitalize="characters" spellcheck="false" placeholder="Escribe aquí el código" required><button class="btn" type="submit">Comprobar código</button></form>
-<p class="gmsg" id="gs-${k}" role="status" aria-live="polite">${ok?"✅ Código correcto: el test de autoevaluación está desbloqueado.":""}</p>
+<p class="gmsg" id="gs-${k}" role="status" aria-live="polite">${ok?"✅ Código correcto: el ${gLab(k)} está desbloqueado.":""}</p>
 ${REV?'<p class="gmsg" style="color:var(--mut)">👁️ Modo revisión: el test no se bloquea; aquí puedes probar el código del juego.</p>':""}
-<p class="gmsg gl" id="gl-${k}" ${gOk(g,k)?"hidden":""}>🔒 El test de autoevaluación (y las lecciones siguientes) se desbloquean al introducir el código del juego.</p></div>`}
+<p class="gmsg gl" id="gl-${k}" ${gOk(g,k)?"hidden":""}>🔒 El ${gLab(k)} (y las lecciones siguientes) se desbloquean al introducir el código del juego.</p></div>`}
 function bindGame(g,k){if(!g)return;const f=$("#gf-"+k),s=$("#gs-"+k),inp=$("#gi-"+k);if(!f)return;
 f.onsubmit=async ev=>{ev.preventDefault();const code=inp.value.trim();if(!code)return;const b=f.querySelector("button");b.disabled=true;s.style.color="var(--mut)";s.textContent="Comprobando…";
 try{const r=REV?await api("/api/juego/revision",{method:"POST",headers:{"X-Revision":REVTOK||""},body:JSON.stringify({key:k,code})}):await api("/api/juego",{method:"POST",body:JSON.stringify({key:k,code})});
 if(r.status===401&&!REV){expired();return}
-if(r.ok&&r.j.ok){s.style.color="var(--ok)";s.textContent="✅ Código correcto: test de autoevaluación desbloqueado.";f.hidden=true;
+if(r.ok&&r.j.ok){s.style.color="var(--ok)";s.textContent="✅ Código correcto: "+gLab(k)+" desbloqueado.";f.hidden=true;
 if(!REV){st.juegos=Object.assign({},st.juegos,r.j.progress&&r.j.progress.juegos,{[k]:1});LS.set(KEY+":"+U.dni,st)}
 const q=$("#qc-"+k),l=$("#gl-"+k);if(q)q.hidden=false;if(l)l.hidden=true;if(q)q.scrollIntoView({behavior:"smooth",block:"start"})}
 else{s.style.color="var(--ko)";s.textContent="✘ "+(r.j&&r.j.error||"No se pudo comprobar el código.");inp.select()}}
@@ -562,11 +563,12 @@ bindGame(l.game,k);bindQuiz(l.q,"q"+k,need,ok=>{att(k);st.scores[k]=Math.max(ok,
 $("#prev").onclick=()=>go(i?{m,p:i-1}:{p:"home"});$("#next").onclick=()=>go({m,p:i<LL.length-1?i+1:"final"});bindMedia();}
 function shuffle(a){for(let k=a.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[a[k],a[r]]=[a[r],a[k]]}return a}
 function finalTest(m){const pool=shuffle(MODS[m].L.flatMap(l=>l.q.concat(l.x||[])));
-const n=Math.min(FINALN,pool.length),need=Math.ceil(n*.7),k=m+"-final";
+const n=Math.min(FINALN,pool.length),need=Math.ceil(n*.7),k=m+"-final",g=MODS[m].game;
 const qs=pool.slice(0,n).map(q=>{const o=shuffle(q[1].map((t,j)=>({t,c:j===q[2]})));return[q[0],o.map(x=>x.t),o.findIndex(x=>x.c)]});
-main.innerHTML=`<div><div class="hero"><span class="tag" style="background:#ffffff22;color:#fff;border-color:#ffffff55">Evaluación</span><h2>🏁 Test final · Lección ${m}: ${MODS[m].t}</h2><p>${n} preguntas al azar de un banco de ${pool.length}. Necesitas ${need} aciertos (70 %). ${st.scores[k]!=null?"Mejor nota: "+st.scores[k]+"/"+n:""}</p></div><div class="card">${quizHTML(qs,"f"+m)}</div>
+main.innerHTML=`<div><div class="hero"><span class="tag" style="background:#ffffff22;color:#fff;border-color:#ffffff55">Evaluación</span><h2>🏁 Test final · Lección ${m}: ${MODS[m].t}</h2><p>${n} preguntas al azar de un banco de ${pool.length}. Necesitas ${need} aciertos (70 %). ${st.scores[k]!=null?"Mejor nota: "+st.scores[k]+"/"+n:""}</p></div>
+${gameHTML(g,k)}<div class="card" id="qc-${k}" ${gOk(g,k)?"":"hidden"}>${quizHTML(qs,"f"+m)}</div>
 <div class="pn"><button id="prev">◀ Última lección</button><button class="btn" id="next">${m<MODS.length-1?"Lección "+(m+1):"Examen final"} ▶</button></div></div>`;
-bindQuiz(qs,"f"+m,need,ok=>{att(k);st.scores[k]=Math.max(ok,st.scores[k]||0);if(ok>=need)st.done[k]=1;save();renderNav({m,p:"final"});progress()});
+bindGame(g,k);bindQuiz(qs,"f"+m,need,ok=>{att(k);st.scores[k]=Math.max(ok,st.scores[k]||0);if(ok>=need)st.done[k]=1;save();renderNav({m,p:"final"});progress()});
 $("#prev").onclick=()=>go({m,p:MODS[m].L.length-1});$("#next").onclick=()=>go(m<MODS.length-1?{m:m+1,p:0}:{p:"exam"});}
 
 let REVSIG=false;
