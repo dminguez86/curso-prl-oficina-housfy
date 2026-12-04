@@ -128,6 +128,11 @@ ul,ol{padding-left:1.3em}li{margin:3px 0}
 .hzoom img{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:zoom-in}
 @media(max-width:760px){.hxp{min-height:0;padding-top:200px;background:linear-gradient(180deg,rgba(4,34,62,0) 0px,rgba(4,34,62,.55) 150px,rgba(4,26,48,.95) 260px,rgba(4,26,48,.97) 100%),url(assets/portada.webp) center top/100% auto no-repeat,var(--navy)}.hzoom{top:14px;bottom:auto}}
 .sigf .chk input[type=radio]{width:20px;height:20px;flex:none;margin:2px 0 0;padding:0;display:inline-block}.sigf p{font-size:.95rem}.sigf h3{margin-top:1.2em}.sigf h3:first-child{margin-top:0}.sgg{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:10px 0}.sgg label{display:flex;flex-direction:column;gap:4px;font-weight:600}.sgr{display:grid;gap:8px;margin:10px 0}.sgr .chk{border:1px solid var(--bd);border-radius:12px;padding:10px 12px}.sigbox{position:relative;border:2px dashed var(--pri);border-radius:12px;background:#fff;height:190px;max-width:620px}.sigbox canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair;border-radius:12px}.sigph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9aa9b5;font-size:1.3rem;pointer-events:none;font-style:italic}@media(max-width:600px){.sgg{grid-template-columns:1fr}}
+.dlinfo{margin:16px 0 18px}
+.dlinfo a{display:inline-flex;align-items:center;gap:8px;background:#0277ab;color:#fff;font-weight:800;text-decoration:none;border-radius:9999px;padding:11px 18px;box-shadow:0 4px 14px #0277ab44}
+.dlinfo a:hover{background:#035f8c;color:#fff}
+.dlinfo .hint{display:block;margin:8px 0 0;font-size:.88rem;color:var(--mut);font-weight:400}
+
 </style>
 </head>
 <body>
@@ -451,7 +456,7 @@ q:[["El teléfono de emergencias es:",["112","010","091 únicamente","No existe"
 
 const MODS=[M1,M2,M3,M4,M5,M6,M7,M8,M9,M10,M11,M12];
 
-window.__COURSE_BUILD__="20261113204220";
+window.__COURSE_BUILD__="20261204070737";
 const EMPRESAS=["FINQUES FELIU, S.L.", "HOUSFY REAL ESTATE, S.L.", "HRE PROPERTY MGMT IBERIA, S.L.", "HRE GESTIO DE FINQUES, S.L.", "HIBO TECH SERVICES, S.L.", "UNIÓ CATALANA D'ADMINISTRADORS, S.L.", "FINQUES MARTINEZ, S.L.", "DESPATX OLIVARES, S.L.", "HOUSFY SERVICES, S.L.", "HRE PM GIRONA, S.L.", "SERRA EXPERIÈNCIA IMMOBILIÀRIA, S.L.U."];
 (function(){try{const B=window.__COURSE_BUILD__,k="prl_ofi_build";const o=localStorage.getItem(k);localStorage.setItem(k,B);if(o&&o!==B&&!sessionStorage.getItem("rl_"+B)){sessionStorage.setItem("rl_"+B,"1");location.reload()}}catch(e){}})();
 setInterval(()=>{fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/__COURSE_BUILD__="([^"]+)"/);if(m&&m[1]!==window.__COURSE_BUILD__&&!sessionStorage.getItem("rl_"+m[1])){try{tick(2)}catch(e){}sessionStorage.setItem("rl_"+m[1],"1");localStorage.setItem("prl_ofi_build",m[1]);setTimeout(()=>location.reload(),400)}}).catch(()=>{})},600000);
@@ -547,6 +552,7 @@ main.innerHTML=`<div><div class="hero"><span class="tag" style="background:#ffff
 <h3>1. Entrega de información (art. 18 LPRL)</h3>
 <p>Yo, <b>${esc(U.name)}</b>, con DNI/NIE <b>${esc(U.dni)}</b>, de la empresa <b>${esc(U.company)}</b>, puesto de trabajo <b>Personal de oficinas</b>, reconozco haber recibido la información de los riesgos específicos que afectan a mi puesto de trabajo o función y de las medidas de protección y prevención aplicables a los mismos, según establece el artículo 18 de la Ley 31/1995, de 8 de noviembre, de Prevención de Riesgos Laborales. La información entregada es el contenido de este curso.</p>
 <div class="sgg"><label>Centro de trabajo (oficina y dirección) *<input id="sgc" maxlength="120" required placeholder="Ej.: Oficina de Barcelona, C/ …"></label><label>Localidad *<input id="sgl" maxlength="80" required placeholder="Ej.: Barcelona"></label></div>
+<p class="dlinfo"><a href="informacion-puesto-oficinas-housfy.pdf" download="Informacion-del-puesto-personal-de-oficinas-Grupo-Housfy.pdf">📄 Descargar la información de tu puesto (PDF)</a><span class="hint">Puedes descargarla y conservarla. Recoge los riesgos de tu puesto y las medidas preventivas (el contenido de este curso, sin las pruebas).</span></p>
 <label class="chk"><input type="checkbox" id="sgi"> Declaro que he recibido la información de los riesgos de mi puesto y de sus medidas preventivas *</label>
 <h3>2. Reconocimientos médicos (art. 22 LPRL)</h3>
 <p>De acuerdo con los artículos 196 y 197 de la Ley General de la Seguridad Social y el artículo 22 de la Ley de Prevención de Riesgos Laborales, la empresa tiene el deber de vigilar periódicamente el estado de salud de sus trabajadores y solicita tu consentimiento para realizar los reconocimientos médicos que con carácter general se hacen a todos los trabajadores de la empresa, así como los específicos que, por las características de tu trabajo o la reglamentación vigente, indique la evaluación de riesgos.</p>

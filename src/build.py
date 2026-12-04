@@ -10,3 +10,6 @@ meta=subprocess.check_output(['node','meta.js']).decode().strip()
 a=open('admin.html').read().replace('__LOGO__',logo).replace('__META__',meta)
 open('../admin/index.html','w').write(a);print(len(a))
 open('../course-meta.json','w').write(meta+'\n')
+
+print('PDF…', flush=True)
+subprocess.check_call([ 'python3', 'build_info_pdf.py' ])
