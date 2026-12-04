@@ -6,3 +6,6 @@ contenido_adicional.md
 *.pdf
 !informacion-puesto-oficinas-housfy.pdf
 *.png
+
+# Juegos Genially exportados (sí se versionan, aunque sean png/jpg)
+!genially/**

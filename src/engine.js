@@ -6,9 +6,9 @@ const SK="curso-prl-ofi-session",TK="curso-prl-ofi-theme",RK_="curso-prl-ofi-rec
 const API=location.hostname==="curso-prl-oficina-housfy.onrender.com"?"https://curso-prl-taf-api.onrender.com":(location.protocol==="file:"?"https://curso-prl-taf-api.onrender.com":"");
 const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let REV=false;const REVH="a9f38bde2027987d98f82f09c9675126ee5efeae08b9ff1762ba75e3e0d58e28";
+let REV=false,REVTOK=null;const REVH="a9f38bde2027987d98f82f09c9675126ee5efeae08b9ff1762ba75e3e0d58e28";
 let U=null,TOKEN=null,st={done:{},scores:{}},syncT=null,syncing=false,ver=0,again=false;
-async function api(p,o={}){const r=await fetch(API+p,{...o,headers:{"Content-Type":"application/json",...(TOKEN?{Authorization:"Bearer "+TOKEN}:{})}});let j={};try{j=await r.json()}catch(e){}return{ok:r.ok,status:r.status,j}}
+async function api(p,o={}){const r=await fetch(API+p,{...o,headers:{"Content-Type":"application/json",...(TOKEN?{Authorization:"Bearer "+TOKEN}:{}),...(o.headers||{})}});let j={};try{j=await r.json()}catch(e){}return{ok:r.ok,status:r.status,j}}
 function syncState(s){const el=document.getElementById("sync");if(!el)return;el.dataset.s=s;el.textContent={ok:"☁️ Sincronizado",wait:"⏳ Guardando…",off:"📴 Sin conexión · guardado en este dispositivo",err:"⚠️ Pendiente de sincronizar"}[s]||"";}
 const save=()=>{if(!U||REV)return;acc();ver++;st.dirty=1;LS.set(KEY+":"+U.dni,st);clearTimeout(syncT);syncState("wait");syncT=setTimeout(sync,800)};
 async function sync(){if(!U||!TOKEN||REV)return;if(syncing){again=true;return}if(!navigator.onLine){syncState("off");return}syncing=true;const v0=ver;try{const{dirty,...p}=st,lo={timeByKey:st.timeByKey,attempts:st.attempts},r=await api("/api/progress",{method:"PUT",body:JSON.stringify({progress:p})});
@@ -68,13 +68,35 @@ function quizHTML(qs,id){return qs.map((q,k)=>`<div class="q" data-k="${k}"><p>$
 function bindQuiz(qs,id,need,onDone){let ans=0,ok=0;main.querySelectorAll(".q").forEach(el=>{const q=qs[+el.dataset.k];el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const j=+b.dataset.j,bs=el.querySelectorAll(".opt");bs.forEach(x=>x.disabled=true);bs[q[2]].classList.add("ok");const fb=el.querySelector(".fb");
 if(j===q[2]){ok++;fb.textContent="✔ ¡Correcto!";fb.style.color="var(--ok)"}else{b.classList.add("ko");fb.textContent="✘ Incorrecto. Respuesta correcta: "+q[1][q[2]];fb.style.color="var(--ko)"}
 if(++ans===qs.length){const s=$("#sc-"+id);s.innerHTML=`Puntuación: ${ok}/${qs.length} ${ok>=need?"🎉 ¡Superado!":"🔁 Repasa la lección y vuelve a intentarlo."} <button id="retry-${id}">Repetir</button>`;$("#retry-"+id).onclick=()=>go(parse(st.last));onDone(ok)}})});}
+// ---- Juego con código de desbloqueo (Genially u otro HTML estático, p. ej. genially/leccion0/genially.html) ----
+// Un apartado con «game:{src,t}» muestra el juego y un campo de código ANTES del test de autoevaluación; el test (y todo lo posterior) queda
+// bloqueado hasta acertar el código. El código NO está en este JS: lo valida la API (/api/juego) y la API guarda quién lo ha superado.
+// En modo revisión el test no se bloquea y el código se puede probar (/api/juego/revision, con el token de revisión).
+const gOk=(g,k)=>!g||REV||!!st.done[k]||!!(st.juegos&&st.juegos[k]);
+function gameHTML(g,k){if(!g)return"";const ok=gOk(g,k)&&!REV,id="g"+k;
+return`<div class="card game" id="gm-${k}"><h3>🎮 ${g.t}</h3><p style="color:var(--mut);margin-top:0">Juega y al final apunta el código que aparece en pantalla.</p>
+<div class="gframe"><iframe src="${g.src}" title="${g.t}" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div>
+<form class="gcode" id="gf-${k}" autocomplete="off" ${ok?"hidden":""}><label for="gi-${k}"><b>🔑 Código del juego</b></label><input id="gi-${k}" type="text" maxlength="40" autocapitalize="characters" spellcheck="false" placeholder="Escribe aquí el código" required><button class="btn" type="submit">Comprobar código</button></form>
+<p class="gmsg" id="gs-${k}" role="status" aria-live="polite">${ok?"✅ Código correcto: el test de autoevaluación está desbloqueado.":""}</p>
+${REV?'<p class="gmsg" style="color:var(--mut)">👁️ Modo revisión: el test no se bloquea; aquí puedes probar el código del juego.</p>':""}
+<p class="gmsg gl" id="gl-${k}" ${gOk(g,k)?"hidden":""}>🔒 El test de autoevaluación (y las lecciones siguientes) se desbloquean al introducir el código del juego.</p></div>`}
+function bindGame(g,k){if(!g)return;const f=$("#gf-"+k),s=$("#gs-"+k),inp=$("#gi-"+k);if(!f)return;
+f.onsubmit=async ev=>{ev.preventDefault();const code=inp.value.trim();if(!code)return;const b=f.querySelector("button");b.disabled=true;s.style.color="var(--mut)";s.textContent="Comprobando…";
+try{const r=REV?await api("/api/juego/revision",{method:"POST",headers:{"X-Revision":REVTOK||""},body:JSON.stringify({key:k,code})}):await api("/api/juego",{method:"POST",body:JSON.stringify({key:k,code})});
+if(r.status===401&&!REV){expired();return}
+if(r.ok&&r.j.ok){s.style.color="var(--ok)";s.textContent="✅ Código correcto: test de autoevaluación desbloqueado.";f.hidden=true;
+if(!REV){st.juegos=Object.assign({},st.juegos,r.j.progress&&r.j.progress.juegos,{[k]:1});LS.set(KEY+":"+U.dni,st)}
+const q=$("#qc-"+k),l=$("#gl-"+k);if(q)q.hidden=false;if(l)l.hidden=true;if(q)q.scrollIntoView({behavior:"smooth",block:"start"})}
+else{s.style.color="var(--ko)";s.textContent="✘ "+(r.j&&r.j.error||"No se pudo comprobar el código.");inp.select()}}
+catch(e){s.style.color="var(--ko)";s.textContent="✘ No se pudo comprobar el código. Revisa tu conexión e inténtalo de nuevo."}
+b.disabled=false}}
 function lesson(m,i){const LL=MODS[m].L,l0=LL[i],l=Object.assign({},l0,{q:l0.q.map(q=>{const o=shuffle(q[1].map((t,j)=>({t,c:j===q[2]})));return[q[0],o.map(x=>x.t),o.findIndex(x=>x.c)]})}),k=m+"-"+i,need=Math.ceil(l.q.length*.7);main.innerHTML=`<div><span class="tag">Lección ${m} · Apartado ${i+1} de ${LL.length}</span><h2>${l.ico} ${l.t}</h2><div class="meta"><span>📝 ${l.q.length} preguntas</span><span>📚 ${l.src}</span></div>
 <div class="card"><b>🎯 Objetivos.</b> Al terminar esta lección podrás:${UL(l.obj)}</div>
 ${l.b.map((b,j)=>`<details class="bl" ${j<2?"open":""}><summary>${b[0]}</summary><div>${b[1]}</div></details>`).join("")}
 <div class="card key"><b>💡 Idea clave.</b> ${l.key}</div>
-<div class="card"><h3>📝 Autoevaluación</h3><p style="color:var(--mut)">Necesitas ${need} aciertos de ${l.q.length} para dar la lección por superada.</p>${quizHTML(l.q,"q"+k)}</div>
+${gameHTML(l.game,k)}<div class="card" id="qc-${k}" ${gOk(l.game,k)?"":"hidden"}><h3>📝 Autoevaluación</h3><p style="color:var(--mut)">Necesitas ${need} aciertos de ${l.q.length} para dar la lección por superada.</p>${quizHTML(l.q,"q"+k)}</div>
 <div class="pn"><button id="prev">◀ ${i?"Lección "+m+"."+i:"Portada"}</button><button class="btn" id="next">${i<LL.length-1?"Lección "+m+"."+(i+2):"Test final de la lección"} ▶</button></div></div>`;
-bindQuiz(l.q,"q"+k,need,ok=>{att(k);st.scores[k]=Math.max(ok,st.scores[k]||0);if(ok>=need)st.done[k]=1;save();renderNav({m,p:i});progress()});
+bindGame(l.game,k);bindQuiz(l.q,"q"+k,need,ok=>{att(k);st.scores[k]=Math.max(ok,st.scores[k]||0);if(ok>=need)st.done[k]=1;save();renderNav({m,p:i});progress()});
 $("#prev").onclick=()=>go(i?{m,p:i-1}:{p:"home"});$("#next").onclick=()=>go({m,p:i<LL.length-1?i+1:"final"});bindMedia();}
 function shuffle(a){for(let k=a.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[a[k],a[r]]=[a[r],a[k]]}return a}
 function finalTest(m){const pool=shuffle(MODS[m].L.flatMap(l=>l.q.concat(l.x||[])));
@@ -201,7 +223,7 @@ const r={curso:"PRL para Personal de oficinas – Grupo Housfy (art. 19 Ley 31/1
 const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:"application/json"}));a.download="registro-prl-ofi-"+U.dni+".json";document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 $("#ubtn").onclick=()=>go({p:"account"});
 (async()=>{let rv=null;try{rv=new URLSearchParams(location.search).get("revision")}catch(e){}
-if(rv&&crypto&&crypto.subtle){try{const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(rv));REV=[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,"0")).join("")===REVH}catch(e){}}
+if(rv&&crypto&&crypto.subtle){try{const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(rv));REV=[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,"0")).join("")===REVH;if(REV)REVTOK=rv}catch(e){}}
 if(REV){U={name:"Modo revisión",dni:"REVISION",company:"Previjob",email:""};TOKEN=null;st=emptySt();const bn=document.createElement("div");bn.id="revbanner";bn.setAttribute("role","status");bn.style.cssText="position:sticky;top:0;z-index:9999;background:#e67e22;color:#fff;font-weight:800;text-align:center;padding:7px 10px;font-family:Montserrat,sans-serif;letter-spacing:.04em";bn.textContent="👁️ MODO REVISIÓN · navegación libre · no se guarda ningún progreso ni se registra ningún alumno";document.body.prepend(bn);setHeader();go({p:"home"});return}
 {const S=LS.get(SK,null);if(S&&S.token&&S.user){U=S.user;TOKEN=S.token;st=Object.assign(emptySt(),LS.get(KEY+":"+U.dni,null)||{});tLast=document.visibilityState==="visible"?Date.now():null;setHeader();go(parse(st.last||"home"));
 api("/api/me").then(r=>{if(r.status===401)return expired();if(!r.ok)return;api("/api/session",{method:"POST"}).catch(()=>{});U=r.j.user;LS.set(SK,{token:TOKEN,user:U});setHeader();if(st.dirty)sync();else{const l=st.last,ts=st.timeSec|0,lo={timeByKey:st.timeByKey,attempts:st.attempts};st=Object.assign(emptySt(),r.j.progress);st.last=l||st.last;st.timeSec=Math.max(st.timeSec|0,ts);mx(st,lo);LS.set(KEY+":"+U.dni,st);refreshNav();syncState("ok")}}).catch(()=>syncState("off"))}
