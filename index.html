@@ -257,7 +257,7 @@ q:[["Nivel mínimo de iluminación en puestos con uso continuado de PVD según l
 ["En la iluminación del puesto debe evitarse:",["Parpadeos, deslumbramientos y efectos estroboscópicos","La luz natural en todo caso","Una distribución uniforme","El mantenimiento de luminarias"],0],
 ["El alumbrado de emergencia debe:",["Comprobarse periódicamente, dejando registro","Desconectarse para ahorrar","Revisarse solo tras un incendio","Taparse con mobiliario"],0]]}
 ]};
-const M4={t:"Lugares de trabajo seguros",fmin:4,s:"Caídas, tropiezos, golpes y choques en la oficina: orden y limpieza, cables, suelos, cristales, mobiliario, almacenaje y el uso de escaleras de mano.",L:[
+const M4={t:"Lugares de trabajo seguros",fmin:4,s:"Caídas, tropiezos, golpes y choques en la oficina: orden y limpieza, cables, suelos, cristales, mobiliario, almacenaje y el uso de escaleras de mano.",game:{src:"genially/leccion3/genially.html",t:"Juego: Arrastra al riesgo"},L:[
 {t:"Orden, suelos, cables y choques",ico:"🧹",min:10,src:ER,
 obj:["Prevenir resbalones y tropiezos con orden y limpieza.","Reconocer el riesgo del cableado sin canalizar y cómo se corrige.","Evitar golpes con mobiliario, cristales y puertas."],
 b:[["1. Caídas al mismo nivel",RK("","Caída de personas al mismo nivel")+FIGI("assets/l31-caidas.webp","Caídas al mismo nivel. Orden y limpieza en zonas de trabajo y de paso: sin objetos, cables, materiales ni otros obstáculos; retira los restos al terminar. Señaliza los suelos mojados o deslizantes y restringe el paso si hace falta. Antes de desplazarte, comprueba el recorrido: objetos en el suelo, cables mal canalizados, archivadores abiertos o puertas en mala posición. Suelos regulares, estables y antideslizantes; comunica baldosas sueltas o superficies deterioradas. Calzado estable con suela antideslizante (es el EPI de tu puesto); no corras ni transportes objetos que te tapen la vista.","Calzado estable con suela antideslizante: es el EPI de tu puesto.",1024,512)],
@@ -459,7 +459,7 @@ q:[["El teléfono de emergencias es:",["112","010","091 únicamente","No existe"
 
 const MODS=[M1,M2,M3,M4,M5,M6,M7,M8,M9,M10,M11,M12];
 
-window.__COURSE_BUILD__="20261204105031";
+window.__COURSE_BUILD__="20261204140116";
 const EMPRESAS=["FINQUES FELIU, S.L.", "HOUSFY REAL ESTATE, S.L.", "HRE PROPERTY MGMT IBERIA, S.L.", "HRE GESTIO DE FINQUES, S.L.", "HIBO TECH SERVICES, S.L.", "UNIÓ CATALANA D'ADMINISTRADORS, S.L.", "FINQUES MARTINEZ, S.L.", "DESPATX OLIVARES, S.L.", "HOUSFY SERVICES, S.L.", "HRE PM GIRONA, S.L.", "SERRA EXPERIÈNCIA IMMOBILIÀRIA, S.L.U."];
 (function(){try{const B=window.__COURSE_BUILD__,k="prl_ofi_build";const o=localStorage.getItem(k);localStorage.setItem(k,B);if(o&&o!==B&&!sessionStorage.getItem("rl_"+B)){sessionStorage.setItem("rl_"+B,"1");location.reload()}}catch(e){}})();
 setInterval(()=>{fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/__COURSE_BUILD__="([^"]+)"/);if(m&&m[1]!==window.__COURSE_BUILD__&&!sessionStorage.getItem("rl_"+m[1])){try{tick(2)}catch(e){}sessionStorage.setItem("rl_"+m[1],"1");localStorage.setItem("prl_ofi_build",m[1]);setTimeout(()=>location.reload(),400)}}).catch(()=>{})},600000);
