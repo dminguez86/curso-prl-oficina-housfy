@@ -1,4 +1,4 @@
-const M3={t:"Fatiga visual, iluminación y confort térmico",fmin:4,s:"Cómo cuidar la vista ante la pantalla, qué iluminación necesita tu puesto (500 lux) y qué temperatura y climatización son adecuadas en la oficina.",L:[
+const M3={t:"Fatiga visual, iluminación y confort térmico",fmin:4,s:"Cómo cuidar la vista ante la pantalla, qué iluminación necesita tu puesto (500 lux) y qué temperatura y climatización son adecuadas en la oficina.",game:{src:"genially/leccion2/genially.html",t:"Juego: Ajusta tu entorno de trabajo"},L:[
 {t:"Fatiga visual y cuidado de la vista",ico:"👁️",min:9,src:ER,
 obj:["Reconocer la fatiga visual asociada a la pantalla.","Ajustar la pantalla para reducir reflejos y esfuerzo.","Adoptar hábitos de descanso y cuidado visual."],
 b:[["1. El riesgo",RK("","Fatiga visual")+`<p>El uso continuado de PVD puede provocar fatiga visual. La evaluación pide ajustar la altura, distancia y orientación de la pantalla para evitar <b>reflejos, deslumbramientos y contrastes inadecuados</b>, con niveles de iluminación compatibles con la tarea y una combinación equilibrada de luz natural y artificial.</p>`],
