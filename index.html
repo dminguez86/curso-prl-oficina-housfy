@@ -430,7 +430,7 @@ q:[["¿Qué indica una concentración de CO₂ superior a 800–1.000 ppm?",["Ve
 ["Para reducir contagios en la oficina, los elementos compartidos (teclados, ratones, teléfonos):",["Se limpian y desinfectan periódicamente","No se limpian nunca","Solo se limpian una vez al año","Se comparten sin más"],0]]}
 ]};
 const M12={t:"Emergencias, incendio y primeros auxilios",fmin:4,s:"Prevención de incendios, extintores, cómo actuar y evacuar, las puertas de emergencia, el botiquín y la llamada al 112.",L:[
-{t:"Incendio, extintores y evacuación",ico:"🔥",min:9,src:ER,
+{t:"Incendio, extintores y evacuación",ico:"🔥",min:9,game:{src:"genially/leccion11/genially.html",t:"Juego: ¿CO₂ o polvo? Uso de extintores en la oficina"},src:ER,
 obj:["Prevenir incendios en la oficina.","Conocer cómo deben estar ubicados y mantenidos los extintores.","Actuar ante un conato y evacuar con seguridad."],
 b:[["1. Prevenir",RK("","Incendio")+UL(["Prohibido fumar en el lugar de trabajo.","No sobrecargues enchufes ni regletas; cuadros eléctricos cerrados y despejados.","No acumules papel, cartón o archivos fuera de zonas habilitadas ni cerca de fuentes de calor.","Nada de productos químicos o inflamables junto a enchufes."])],
 ["2. Los extintores",ALERT("Un error frecuente es que los extintores queden <b>parcialmente tapados por plantas decorativas</b>, muebles u otros objetos. Medida (RD 513/2017 y RD 486/1997): retirar cualquier obstáculo, dejar espacio libre alrededor y comprobar que su señal sea visible.")+T(["Requisito","Valor"],[["Altura de la parte superior","Entre 0,80 m y 1,20 m del suelo"],["Recorrido máximo hasta el extintor más próximo","15 m"],["Revisión por la empresa","Cada 3 meses (accesibilidad, precintos, manguera, carga)"],["Revisión por mantenedor autorizado","Anual"],["Retimbrado","Cada 5 años"]])],
@@ -459,7 +459,7 @@ q:[["El teléfono de emergencias es:",["112","010","091 únicamente","No existe"
 
 const MODS=[M1,M2,M3,M4,M5,M6,M7,M8,M9,M10,M11,M12];
 
-window.__COURSE_BUILD__="20261207081346";
+window.__COURSE_BUILD__="20261207202116";
 const EMPRESAS=["FINQUES FELIU, S.L.", "HOUSFY REAL ESTATE, S.L.", "HRE PROPERTY MGMT IBERIA, S.L.", "HRE GESTIO DE FINQUES, S.L.", "HIBO TECH SERVICES, S.L.", "UNIÓ CATALANA D'ADMINISTRADORS, S.L.", "FINQUES MARTINEZ, S.L.", "DESPATX OLIVARES, S.L.", "HOUSFY SERVICES, S.L.", "HRE PM GIRONA, S.L.", "SERRA EXPERIÈNCIA IMMOBILIÀRIA, S.L.U."];
 (function(){try{const B=window.__COURSE_BUILD__,k="prl_ofi_build";const o=localStorage.getItem(k);localStorage.setItem(k,B);if(o&&o!==B&&!sessionStorage.getItem("rl_"+B)){sessionStorage.setItem("rl_"+B,"1");location.reload()}}catch(e){}})();
 setInterval(()=>{fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/__COURSE_BUILD__="([^"]+)"/);if(m&&m[1]!==window.__COURSE_BUILD__&&!sessionStorage.getItem("rl_"+m[1])){try{tick(2)}catch(e){}sessionStorage.setItem("rl_"+m[1],"1");localStorage.setItem("prl_ofi_build",m[1]);setTimeout(()=>location.reload(),400)}}).catch(()=>{})},600000);
