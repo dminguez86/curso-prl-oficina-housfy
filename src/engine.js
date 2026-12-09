@@ -180,6 +180,7 @@ st=Object.assign(emptySt(),prog||{});if(cache&&cache.dirty){/* cambios offline p
 if(cache){st.timeSec=Math.max(st.timeSec|0,cache.timeSec|0);mx(st,cache)}LS.set(KEY+":"+user.dni,st);tLast=document.visibilityState==="visible"?Date.now():null;setHeader();go(parse(st.last||"home"));if(st.dirty)sync()}
 function expired(){const d=U&&U.dni;U=null;TOKEN=null;LS.del(SK);setHeader();auth("login",d,"Tu sesión ha caducado. Vuelve a introducir tu PIN; tu progreso local se conserva.")}
 function logout(){if(U){tick(2)}tLast=null;U=null;TOKEN=null;st=emptySt();LS.del(SK);setHeader();auth("login")}
+const RGPD_HTML=`<div class="note rgpd"><b>Protección de datos.</b> Tus datos (nombre, DNI/NIE, empresa y correo) se usarán únicamente para identificarte en este curso, registrar tu progreso y tus resultados y acreditar tu formación en prevención de riesgos laborales (art. 19 Ley 31/1995). Se guardan en el servidor del curso (base de datos con acceso restringido; el PIN se almacena cifrado) y una copia de tu progreso en este navegador. Tu empresa y su servicio de prevención pueden consultar tu progreso y tus resultados para acreditar la formación. Puedes descargar o eliminar tus datos desde «Mi cuenta». El responsable del tratamiento es tu empresa, ante la que puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad.</div>`;
 const WAKE="Conectando con el servidor… si estaba en reposo puede tardar hasta 1 minuto.";
 function auth(mode,pre,msg){nav.innerHTML="";const list=recent();mode=mode||(list.length?"login":"signup");
 main.innerHTML=`<div class="view auth"><section class="hx ah hxp"><div><img class="logo-x" src="${LOGO}" alt="PREVIJOB · Servicio de Prevención"><br><span class="eyb">Formación PRL · Art. 19 Ley 31/1995</span><h2>Personal de oficinas · Grupo Housfy: <em>entra al curso</em></h2><p class="sub">Date de alta una sola vez con tus datos y un PIN. Tu progreso, tus notas y tu resultado quedan registrados a tu nombre y podrás continuar desde cualquier dispositivo.</p></div>${RACK}</section>
@@ -191,7 +192,7 @@ ${mode==="signup"?`<form class="card af" id="fs" novalidate><h3>Alta de la perso
 <label>Correo electrónico corporativo *<input id="fm" type="email" autocomplete="email" maxlength="100" placeholder="tu correo de la empresa (no uno personal)" required><small style="display:block;font-weight:400;opacity:.8;margin-top:3px">Usa obligatoriamente tu correo de empresa, no uno personal.</small></label>
 <label>PIN o contraseña * <small>(mínimo 4 caracteres)</small><input id="fp" type="password" autocomplete="new-password" maxlength="40" minlength="4" required></label>
 <label>Repite el PIN *<input id="fp2" type="password" autocomplete="new-password" maxlength="40" required></label>
-<div class="note rgpd"><b>Protección de datos.</b> Tus datos (nombre, DNI/NIE, empresa y correo) se usarán únicamente para identificarte en este curso, registrar tu progreso y tus resultados y acreditar tu formación en prevención de riesgos laborales (art. 19 Ley 31/1995). Se guardan en el servidor del curso (base de datos con acceso restringido; el PIN se almacena cifrado) y una copia de tu progreso en este navegador. Tu empresa y su servicio de prevención pueden consultar tu progreso y tus resultados para acreditar la formación. Puedes descargar o eliminar tus datos desde «Mi cuenta». El responsable del tratamiento es tu empresa, ante la que puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad.</div>
+${RGPD_HTML}
 <label class="chk"><input type="checkbox" id="fc"> He leído y acepto la información de protección de datos *</label>
 <p class="err" id="ferr" role="alert"></p><button class="go" type="submit">Darme de alta y empezar ▶</button></form>`:
 `<form class="card af" id="fl" novalidate><h3>Acceder con mi DNI/NIE y PIN</h3>${list.length?`<p style="font-size:.9rem">Recientes en este dispositivo: ${list.map(u=>`<button type="button" class="sw" data-d="${esc(u.dni)}">👤 ${esc(u.name)}</button>`).join(" ")}</p>`:""}
@@ -210,7 +211,23 @@ else{main.querySelectorAll(".sw").forEach(b=>b.onclick=()=>{$("#ld").value=b.dat
 $("#fl").onsubmit=async ev=>{ev.preventDefault();const f=ev.target,d=normDni($("#ld").value),p=$("#lp").value,er=$("#lerr");
 if(!validDni(d)){er.textContent="Introduce un DNI/NIE válido.";return}if(!p){er.textContent="Introduce tu PIN.";return}
 busy(f,true);er.textContent=WAKE;try{const r=await api("/api/login",{method:"POST",body:JSON.stringify({dni:d,pin:p,course:"ofi"})});
-if(!r.ok){er.textContent=r.j.error||"No se pudo acceder.";busy(f,false);return}start(r.j.user,r.j.token,r.j.progress)}catch(e){er.textContent="No hay conexión con el servidor. Inténtalo de nuevo.";busy(f,false)}}}}
+if(!r.ok){er.textContent=r.j.error||"No se pudo acceder.";busy(f,false);return}if(r.j.setup){setupScreen(r.j.setupToken,r.j.user);return}start(r.j.user,r.j.token,r.j.progress)}catch(e){er.textContent="No hay conexión con el servidor. Inténtalo de nuevo.";busy(f,false)}}}}
+// Primer acceso de quien fue dado de alta por su empresa (carga de Excel): aceptar protección de datos y elegir PIN
+function setupScreen(setupToken,u){nav.innerHTML="";
+main.innerHTML=`<div class="view auth"><section class="hx ah hxp"><div><img class="logo-x" src="${LOGO}" alt="PREVIJOB · Servicio de Prevención"><br><span class="eyb">Formación PRL · Art. 19 Ley 31/1995</span><h2>Personal de oficinas · Grupo Housfy: <em>primer acceso</em></h2><p class="sub">Tu empresa ya te ha dado de alta en el curso. Antes de empezar, lee la información de protección de datos y elige tu propio PIN.</p></div>${RACK}</section>
+<form class="card af" id="fx" novalidate><h3>Bienvenido/a, ${esc(u.name)}</h3><p style="font-size:.92rem">${esc(u.dni)} · ${esc(u.company)}</p>${RGPD_HTML}
+<label class="chk"><input type="checkbox" id="xc"> He leído y acepto la información de protección de datos *</label>
+<label>Elige tu PIN o contraseña * <small>(de 4 a 40 caracteres; sustituye al PIN inicial)</small><input id="xp" type="password" autocomplete="new-password" maxlength="40" minlength="4" required></label>
+<label>Repite tu PIN *<input id="xp2" type="password" autocomplete="new-password" maxlength="40" required></label>
+<p class="err" id="xerr" role="alert"></p><button class="go" type="submit">Guardar y entrar al curso ▶</button></form></div>`;
+$("#fx").onsubmit=async ev=>{ev.preventDefault();const f=ev.target,p=$("#xp").value,er=$("#xerr"),bad=[];
+if(!$("#xc").checked)bad.push("aceptar la información de protección de datos");if(p.length<4)bad.push("PIN de al menos 4 caracteres");else if(p!==$("#xp2").value)bad.push("los dos PIN deben coincidir");
+if(bad.length){er.textContent="Revisa: "+bad.join(", ")+".";return}
+const b=f.querySelector("button[type=submit]");b.disabled=true;er.textContent=WAKE;
+try{const r=await api("/api/setup",{method:"POST",body:JSON.stringify({setupToken,pin:p,consent:true})});
+if(r.status===401){auth("login",u.dni,r.j.error||"El paso ha caducado. Vuelve a acceder con tu PIN inicial.");return}
+if(!r.ok){er.textContent=r.j.error||"No se pudo completar el paso.";b.disabled=false;return}
+start(r.j.user,r.j.token,r.j.progress)}catch(e){er.textContent="No hay conexión con el servidor. Inténtalo de nuevo.";b.disabled=false}}}
 function account(){
 main.innerHTML=`<div><div class="hero"><h2>👤 Mi cuenta</h2><p>${esc(U.name)} · ${esc(U.dni)} · ${esc(U.company)} · ${esc(U.email)}</p></div>
 <div class="card"><h3>⏱️ Tiempo de conexión</h3><p>Has dedicado <b>${fmtT(st.timeSec)}</b> al curso (tiempo activo con la sesión iniciada y el curso en pantalla).</p></div>
