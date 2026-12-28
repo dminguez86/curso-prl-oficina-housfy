@@ -103,9 +103,9 @@ function lesson(m,i){const LL=MODS[m].L,l0=LL[i],hasQ=l0.q&&l0.q.length>0,l=Obje
 <div class="card"><b>🎯 Objetivos.</b> Al terminar esta lección podrás:${UL(l.obj)}</div>
 ${l.b.map((b,j)=>`<details class="bl" ${j<2?"open":""}><summary>${b[0]}</summary><div>${b[1]}</div></details>`).join("")}
 <div class="card key"><b>💡 Idea clave.</b> ${l.key}</div>
-${hasQ?`${gameHTML(l.game,k)}<div class="card" id="qc-${k}" ${gOk(l.game,k)?"":"hidden"}><h3>📝 Autoevaluación</h3><p style="color:var(--mut)">Necesitas ${need} aciertos de ${l.q.length} para dar la lección por superada.</p>${quizHTML(l.q,"q"+k)}</div>`:`<div class="card" style="text-align:center">${st.done[k]?`<p style="color:var(--ok);font-weight:700;margin:0">✅ Apartado completado.</p>`:`<button class="go" id="rdone">✅ Marcar apartado como leído y continuar ▶</button>`}</div>`}
+${hasQ?`${gameHTML(l.game,k)}<div class="card" id="qc-${k}" ${gOk(l.game,k)?"":"hidden"}><h3>📝 Autoevaluación</h3><p style="color:var(--mut)">Necesitas ${need} aciertos de ${l.q.length} para dar la lección por superada.</p>${quizHTML(l.q,"q"+k)}</div>`:""}
 <div class="pn"><button id="prev">◀ ${i?"Lección "+m+"."+i:"Portada"}</button><button class="btn" id="next">${nxLabel} ▶</button></div></div>`;
-if(hasQ){bindGame(l.game,k);bindQuiz(l.q,"q"+k,need,ok=>{att(k);st.scores[k]=Math.max(ok,st.scores[k]||0);if(ok>=need)st.done[k]=1;save();renderNav({m,p:i});progress()})}else{const rb=$("#rdone");if(rb)rb.onclick=()=>{st.scores[k]=0;st.done[k]=1;save();renderNav({m,p:i});progress();go({m,p:i<LL.length-1?i+1:"final"})}}
+if(hasQ){bindGame(l.game,k);bindQuiz(l.q,"q"+k,need,ok=>{att(k);st.scores[k]=Math.max(ok,st.scores[k]||0);if(ok>=need)st.done[k]=1;save();renderNav({m,p:i});progress()})}
 $("#prev").onclick=()=>go(i?{m,p:i-1}:{p:"home"});$("#next").onclick=()=>{if(!hasQ&&!st.done[k]){st.scores[k]=0;st.done[k]=1;save();renderNav({m,p:i});progress()}go({m,p:i<LL.length-1?i+1:"final"})};bindMedia();}
 function shuffle(a){for(let k=a.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[a[k],a[r]]=[a[r],a[k]]}return a}
 function finalTest(m){const k=m+"-final",g=MODS[m].game;
