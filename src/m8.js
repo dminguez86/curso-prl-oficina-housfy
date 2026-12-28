@@ -5,10 +5,7 @@ b:[["1. El marco legal",FIGI("assets/l81-acoso.webp","Una trabajadora habla de f
 ["2. Medidas de la empresa",UL(["Política de <b>tolerancia cero</b> integrada en las normas internas y de PRL.","<b>Códigos de buenas prácticas</b>, campañas informativas, protocolos de actuación y formación.","Procedimiento interno que garantiza <b>confidencialidad</b>, protección de las personas afectadas, imparcialidad en la investigación y medidas correctoras."])],
 ["3. Cómo comunicarlo",FLOW(["Detectas o sufres una conducta de acoso","Comunícala cuanto antes","A la persona o canal designado por la empresa","En caso de duda: consulta el protocolo interno de la empresa"])+NOTE("Se garantiza en todo momento la confidencialidad, el trato respetuoso y la adopción de medidas según el protocolo interno. También se aplica a lo ocurrido por mensajería, correo o redes (ámbito digital).")]],
 key:"Tolerancia cero frente a cualquier acoso, también en el ámbito digital. Comunícalo cuanto antes por el canal designado y, ante cualquier duda, consulta el protocolo interno de la empresa.",
-q:[["Si tienes dudas sobre a quién o cómo comunicar una situación de acoso, debes:",["Consultar el protocolo interno de la empresa","No decírselo a nadie","Publicarlo en redes sociales","Esperar a que pase solo"],0],
-["La LO 10/2022 incluye expresamente el acoso sufrido:",["En el ámbito digital","Solo en el centro de trabajo","Solo en horario laboral","Solo entre clientes"],0],
-["La política de la empresa frente al acoso es de:",["Tolerancia cero","Tolerancia moderada","Neutralidad","Solo avisos informales"],0],
-["Según la LO 3/2007, ¿a partir de cuántas personas trabajadoras es obligatorio el plan de igualdad?",["Más de 50","Más de 5","Más de 1.000","Nunca es obligatorio"],0]]}],
+q:[]}],
 fq:[
 ["¿Qué garantías debe ofrecer el procedimiento interno frente al acoso?",["Confidencialidad, protección de las personas afectadas e imparcialidad","Publicidad de los nombres de las partes","No investigar si no hay testigos presenciales","Que decida la persona denunciada"],0],
 ["Los mensajes reiterados de carácter ofensivo o sexual enviados por correo o mensajería:",["Están incluidos dentro del ámbito digital del protocolo frente al acoso","Quedan fuera del ámbito laboral siempre","Solo cuentan si se imprimen en papel","No requieren ninguna actuación"],0],
