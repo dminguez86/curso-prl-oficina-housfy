@@ -5,7 +5,10 @@ b:[["1. Qué es el teletrabajo",FIGI("assets/l101-teletrabajo.webp","Espacio de 
 ["2. El espacio en casa",T(["Requisito","Mínimo"],[["Superficie libre del puesto","Al menos 2 m² (4 m² si la estancia se comparte con otro uso)"],["Iluminación","Al menos 500 lux, preferiblemente luz natural lateral sin reflejos"],["Instalación eléctrica","Tomas con puesta a tierra y cables recogidos fuera del paso"]])],
 ["3. Ergonomía y emergencias en casa",UL(["Aplica las mismas pautas que en la oficina: silla regulable, pantalla a la altura de los ojos y, si usas portátil, atril + teclado y ratón externos.","Mantén siempre despejada la vía de evacuación y evita cables u objetos en zonas de paso.","Se recomienda disponer de un <b>extintor</b> en la vivienda con su mantenimiento al día, y contar con material básico de primeros auxilios."])]],
 key:"El teletrabajo es voluntario, reversible y con la misma protección preventiva que la oficina. Reserva al menos 2 m² libres (4 m² en estancia compartida), buena luz y la salida siempre despejada.",
-q:[]}],
+q:[],eq:[["El teletrabajo es el trabajo a distancia que se realiza principalmente mediante:",["Medios informáticos, telemáticos y de telecomunicación","Vehículos de la empresa","Herramientas manuales","Visitas presenciales a clientes"],0],
+["Si el espacio de teletrabajo se comparte con otro uso, se necesitan al menos:",["4 m² para el puesto","0,5 m²","50 m²","No hay mínimo"],0],
+["Según la Ley 10/2021, el trabajo a distancia:",["Es voluntario, reversible y se pacta por escrito","Lo impone siempre la empresa","No puede revertirse nunca","Supone perder la protección preventiva"],0],
+["En el domicilio de teletrabajo se recomienda disponer de:",["Un extintor","Una escalera de mano","Productos inflamables junto a enchufes","Un ladrón por enchufe"],0]]}],
 fq:[
 ["¿Cuál es la superficie libre mínima recomendada para un puesto de teletrabajo en estancia no compartida?",["Al menos 2 m²","0,5 m²","15 m²","No importa el espacio"],0],
 ["Si teletrabajas habitualmente con un ordenador portátil, ¿qué accesorios conviene usar?",["Atril o soporte elevador con teclado y ratón externos","Ninguno, basta con apoyarlo sobre las piernas","Solo un cojín bajo el portátil","Una mesa baja de sofá"],0],
